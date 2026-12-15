@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3119
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.labengineeringscienceisco3119.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3119")
+  (:iri-base "https://itonami.cloud/ns/lab-engineering-science-isco-3119#")
+
+  (class :lab-engineering-science-isco-3119/TestProtocol
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/protocolId)
+    (:required [:lab-engineering-science-isco-3119/protocolId :lab-engineering-science-isco-3119/protocolName :lab-engineering-science-isco-3119/methodology :lab-engineering-science-isco-3119/proposedBy :lab-engineering-science-isco-3119/governorApprovalStatus :lab-engineering-science-isco-3119/isNovel :lab-engineering-science-isco-3119/resultId :lab-engineering-science-isco-3119/actorId])
+    (:invariant "governorApprovalStatus must be 'approved' or 'escalated' before any ResultLog can be created for the protocol")
+    (:meaning "Enforces that no test protocol proceeds to execution without passing governor gate approval and that novel protocols always trigger human es"))
+
+  (class :lab-engineering-science-isco-3119/SampleRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/sampleId)
+    (:required [:lab-engineering-science-isco-3119/sampleId :lab-engineering-science-isco-3119/sampleType :lab-engineering-science-isco-3119/sourceFacility :lab-engineering-science-isco-3119/verificationStatus :lab-engineering-science-isco-3119/chainOfCustody :lab-engineering-science-isco-3119/collectedAt :lab-engineering-science-isco-3119/isOutOfSpec :lab-engineering-science-isco-3119/protocolId])
+    (:invariant "verificationStatus must equal 'verified' and chainOfCustody must be non-empty before result logging")
+    (:meaning "Guarantees that analytical results are only logged against samples that have passed verification and have a complete chain of custody."))
+
+  (class :lab-engineering-science-isco-3119/EquipmentCalibration
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/calibrationId)
+    (:required [:lab-engineering-science-isco-3119/calibrationId :lab-engineering-science-isco-3119/equipmentId :lab-engineering-science-isco-3119/calibrationStandard :lab-engineering-science-isco-3119/toleranceRange :lab-engineering-science-isco-3119/lastCalibratedAt :lab-engineering-science-isco-3119/nextDueAt :lab-engineering-science-isco-3119/isCalibrationValid])
+    (:invariant "isCalibrationValid must be true and nextDueAt must be in the future for the associated equipment")
+    (:meaning "Ensures that equipment calibration is current and within tolerance before any measurement is accepted as valid."))
+
+  (class :lab-engineering-science-isco-3119/ResultLog
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/resultId)
+    (:required [:lab-engineering-science-isco-3119/resultId :lab-engineering-science-isco-3119/measuredValue :lab-engineering-science-isco-3119/unitOfMeasure :lab-engineering-science-isco-3119/specificationRange :lab-engineering-science-isco-3119/isWithinSpec :lab-engineering-science-isco-3119/loggedAt :lab-engineering-science-isco-3119/escalationRequired :lab-engineering-science-isco-3119/calibrationId])
+    (:invariant "governorGateStatus on LabAdvisorActor must be 'open' for proposals to be accepted; governor never issues execution commands")
+    (:meaning "Maintains the separation of concerns between the lab advisor actor and the engineering governor, ensuring the governor never dispatches lab"))
+
+  (class :lab-engineering-science-isco-3119/LabAdvisorActor
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/actorId)
+    (:required [:lab-engineering-science-isco-3119/actorId :lab-engineering-science-isco-3119/actorRole :lab-engineering-science-isco-3119/governorGateStatus :lab-engineering-science-isco-3119/proposalCount :lab-engineering-science-isco-3119/lastActiveAt :lab-engineering-science-isco-3119/isEscalationActive :lab-engineering-science-isco-3119/governorId])
+    (:invariant "if isWithinSpec is false or isNovel is true, then escalationRequired must be true on the associated ResultLog")
+    (:meaning "Enforces that out-of-specification results and novel findings are always escalated to human review and never silently dismissed."))
+
+  (class :lab-engineering-science-isco-3119/EngineeringGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:lab-engineering-science-isco-3119/DomainGovernedArtifact])
+    (:primary-key :lab-engineering-science-isco-3119/governorId)
+    (:required [:lab-engineering-science-isco-3119/governorId :lab-engineering-science-isco-3119/governanceLevel :lab-engineering-science-isco-3119/integrityChecksPassed :lab-engineering-science-isco-3119/integrityChecksFailed :lab-engineering-science-isco-3119/lastReviewAt :lab-engineering-science-isco-3119/isGovernorActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The independent governor entity that enforces analytical integrity and gates actor proposals."))
+
+  (relation :lab-engineering-science-isco-3119/protocolExecutedOnSample
+    (:from :lab-engineering-science-isco-3119/TestProtocol)
+    (:to :lab-engineering-science-isco-3119/SampleRecord)
+    (:foreign-key :lab-engineering-science-isco-3119/protocolId))
+
+  (relation :lab-engineering-science-isco-3119/resultLinkedToProtocol
+    (:from :lab-engineering-science-isco-3119/ResultLog)
+    (:to :lab-engineering-science-isco-3119/TestProtocol)
+    (:foreign-key :lab-engineering-science-isco-3119/resultId))
+
+  (relation :lab-engineering-science-isco-3119/calibrationForEquipment
+    (:from :lab-engineering-science-isco-3119/EquipmentCalibration)
+    (:to :lab-engineering-science-isco-3119/ResultLog)
+    (:foreign-key :lab-engineering-science-isco-3119/calibrationId))
+
+  (relation :lab-engineering-science-isco-3119/advisorProposedProtocol
+    (:from :lab-engineering-science-isco-3119/LabAdvisorActor)
+    (:to :lab-engineering-science-isco-3119/TestProtocol)
+    (:foreign-key :lab-engineering-science-isco-3119/actorId))
+
+  (relation :lab-engineering-science-isco-3119/governorGatesAdvisor
+    (:from :lab-engineering-science-isco-3119/EngineeringGovernor)
+    (:to :lab-engineering-science-isco-3119/LabAdvisorActor)
+    (:foreign-key :lab-engineering-science-isco-3119/governorId))
+
+  (action :lab-engineering-science-isco-3119/propose-test-protocol
+    (:target :lab-engineering-science-isco-3119/TestProtocol)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new test protocol proposal by the lab advisor actor, subject to governor gate approval."))
+
+  (action :lab-engineering-science-isco-3119/verify-sample-integrity
+    (:target :lab-engineering-science-isco-3119/SampleRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a sample record as verified after chain-of-custody and physical inspection checks pass."))
+
+  (action :lab-engineering-science-isco-3119/log-analytical-result
+    (:target :lab-engineering-science-isco-3119/ResultLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a measured result from a test protocol execution with specification comparison."))
+
+  (action :lab-engineering-science-isco-3119/escalate-out-of-spec
+    (:target :lab-engineering-science-isco-3119/ResultLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a result log for human-in-the-loop escalation when measured values fall outside specification."))
+
+  (action :lab-engineering-science-isco-3119/schedule-equipment-calibration
+    (:target :lab-engineering-science-isco-3119/EquipmentCalibration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a calibration schedule entry for lab instrumentation."))
+
+  (action :lab-engineering-science-isco-3119/suspend-governor-gate
+    (:target :lab-engineering-science-isco-3119/EngineeringGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Suspends the governor's enforcement gate for maintenance or audit review."))
+
+)

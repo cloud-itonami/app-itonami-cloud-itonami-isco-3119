@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3119",
+  "ontologySha256": "1c546afa2c3b364cb6e8e9354cb02e1b12b76fb40c00b05fa7e9cec7c53c4eb0",
+  "ontologyMetadataSha256": "c368987ba65fcbc956718c835021d59d6694fa601ae6e59ead2ac4888fd335d9",
+  "sdkTreeSha256": "8c6a83acb19c42464547f07b331ae6be202827705797180beb4daac05b32ddbf",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "72343d69253ef48ca3f34af4121c7f378ae77ef5d9e8d9f8afd31b375f6a30c2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "19f983a811addf1b8139aeddf56b004f53c06375361c95155fd2f8624b028aa2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "92a6ffd8759710bef1c1f47764700da78e457e43bd615d6d7a28a7ff57acb809"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateOutOfSpec.ts",
+      "sha256": "5cd8749eaa398d97bae12d2cbc3e52a06ce146cad021aa1cb06cd30cca30b115"
+    },
+    {
+      "path": "sdk/ontology/actions/logAnalyticalResult.ts",
+      "sha256": "1ece5f625c1d4e2010738d18b29abd16487ba06ce23d41bd58f120df59d99ca2"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeTestProtocol.ts",
+      "sha256": "ef3a8254f07e8ef224533a1b4d1843d0ea135d2d7634ebf6c89833b5d4dc6de5"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentCalibration.ts",
+      "sha256": "cd7a8b1fb6627c912a78f439c643413d856a5e024b292927bcef9434b962b493"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendGovernorGate.ts",
+      "sha256": "3ba0ecf0fa34c4ce6bb6b62304b795e1a025cabc2c955daa6b754070cc21f50c"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySampleIntegrity.ts",
+      "sha256": "96e17057d55124019c6bdb40345d7b72ab099e9268e6489a4e4aeed58df23d79"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "23f32e9b78e91c0c01e110db190db772507be7daedc6cf98daf62b1aca0ce639"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "212e2db553d26de520a7c751803358b8ab3e13115384744e81555b34aa4060b1"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineeringGovernor.ts",
+      "sha256": "85a2f26d2232d7523a8e435c3d7b5f0d3d603f57035ce6e2996b3e3ce53466b9"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentCalibration.ts",
+      "sha256": "4e76e0ff21d29e8b8a5046485e1819d823e01133db36a419047fde5e38078664"
+    },
+    {
+      "path": "sdk/ontology/objects/LabAdvisorActor.ts",
+      "sha256": "5c2585b68344ed9ad56c07286c883e1ce924a99edcc7de7c94b2a30fcbf9bc31"
+    },
+    {
+      "path": "sdk/ontology/objects/ResultLog.ts",
+      "sha256": "9099fcbb5a31d87df73901593d0df83bd1b2ecc0144fca67b82dc831f07713c6"
+    },
+    {
+      "path": "sdk/ontology/objects/SampleRecord.ts",
+      "sha256": "99e2a15c1b1bd5672f87d84e330a59558107d979e089e22abe42dea3d05204d7"
+    },
+    {
+      "path": "sdk/ontology/objects/TestProtocol.ts",
+      "sha256": "e5615f7615e26f69e09454d52ba21b107b8102c1cb4643e62a088b09b51d848b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
