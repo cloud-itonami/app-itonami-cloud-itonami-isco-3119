@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestProtocol } from './TestProtocol.js';
-import type { EngineeringGovernor } from './EngineeringGovernor.js';
+import type { Isco3119ConceptNode } from './Isco3119ConceptNode.js';
+import type { Isco3119Receipt } from './Isco3119Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LabAdvisorActor {
+export namespace Isco3119SchemeEntry {
   export type PropertyKeys =
-    | 'actorId'
-    | 'actorRole'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorGateStatus'
-    | 'governorId'
-    | 'isEscalationActive'
-    | 'lastActiveAt'
-    | 'proposalCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly engineeringGovernors: $SingleLinkAccessor<EngineeringGovernor>;
-    readonly testProtocols: TestProtocol.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco3119ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco3119Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly actorId: $PropType['string'];
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorRole'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorRole: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace LabAdvisorActor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorGateStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorGateStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalationActive'
+     *   display name: 'RevisionLabel'
      */
-    readonly isEscalationActive: $PropType['boolean'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'SchemeCode'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalCount'
+     *   display name: 'SchemeEntryId'
      */
-    readonly proposalCount: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace LabAdvisorActor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LabAdvisorActor, LabAdvisorActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3119SchemeEntry, Isco3119SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabAdvisorActor.Props = keyof LabAdvisorActor.Props,
-  > = $Osdk.Instance<LabAdvisorActor, OPTIONS, K>;
+    K extends keyof Isco3119SchemeEntry.Props = keyof Isco3119SchemeEntry.Props,
+  > = $Osdk.Instance<Isco3119SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LabAdvisorActor.Props = keyof LabAdvisorActor.Props,
+    K extends keyof Isco3119SchemeEntry.Props = keyof Isco3119SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LabAdvisorActor extends $ObjectTypeDefinition {
+export interface Isco3119SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LabAdvisorActor';
-  primaryKeyApiName: 'actorId';
+  apiName: 'Isco3119SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LabAdvisorActor.ObjectSet;
-    props: LabAdvisorActor.Props;
-    linksType: LabAdvisorActor.Links;
-    strictProps: LabAdvisorActor.StrictProps;
-    requiredProps: 'actorId';
-    apiName: 'LabAdvisorActor';
-    description: 'The autonomous lab advisor entity that proposes test protocols, sample analyses, and calibration schedules.';
-    displayName: 'Lab Advisor Actor';
+    objectSet: Isco3119SchemeEntry.ObjectSet;
+    props: Isco3119SchemeEntry.Props;
+    linksType: Isco3119SchemeEntry.Links;
+    strictProps: Isco3119SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco3119SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3119).';
+    displayName: 'ISCO-3119 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface LabAdvisorActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engineeringGovernors: $ObjectMetadata.Link<EngineeringGovernor, false>;
-      testProtocols: $ObjectMetadata.Link<TestProtocol, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco3119ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco3119Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorRole'
+       *   display name: 'CanonicalTargetId'
        */
-      actorRole: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface LabAdvisorActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorGateStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      governorGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalationActive'
+       *   display name: 'RevisionLabel'
        */
-      isEscalationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'SchemeCode'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalCount'
+       *   display name: 'SchemeEntryId'
        */
-      proposalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface LabAdvisorActor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LabAdvisorActor';
+    rid: 'ri.Isco3119SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LabAdvisorActor = {
+export const Isco3119SchemeEntry = {
   type: 'object',
-  apiName: 'LabAdvisorActor',
+  apiName: 'Isco3119SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LabAdvisorActor',
+    rid: 'ri.Isco3119SchemeEntry',
   },
-} satisfies LabAdvisorActor & { internalDoNotUseMetadata: { rid: string } } as LabAdvisorActor;
+} satisfies Isco3119SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco3119SchemeEntry;

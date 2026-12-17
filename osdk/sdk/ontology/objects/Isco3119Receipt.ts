@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResultLog } from './ResultLog.js';
+import type { Isco3119SchemeEntry } from './Isco3119SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EquipmentCalibration {
+export namespace Isco3119Receipt {
   export type PropertyKeys =
-    | 'calibrationId'
-    | 'calibrationStandard'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'equipmentId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCalibrationValid'
-    | 'lastCalibratedAt'
-    | 'nextDueAt'
-    | 'toleranceRange'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly resultLogs: ResultLog.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3119SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CalibrationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly calibrationId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CalibrationStandard'
-     */
-    readonly calibrationStandard: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace EquipmentCalibration {
     /**
      *   property status: active
      *
-     *   display name: 'EquipmentId'
-     */
-    readonly equipmentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace EquipmentCalibration {
     /**
      *   property status: active
      *
-     *   display name: 'IsCalibrationValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCalibrationValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibratedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCalibratedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NextDueAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nextDueAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ToleranceRange'
+     *   display name: 'RootCid'
      */
-    readonly toleranceRange: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace EquipmentCalibration {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EquipmentCalibration, EquipmentCalibration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3119Receipt, Isco3119Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentCalibration.Props = keyof EquipmentCalibration.Props,
-  > = $Osdk.Instance<EquipmentCalibration, OPTIONS, K>;
+    K extends keyof Isco3119Receipt.Props = keyof Isco3119Receipt.Props,
+  > = $Osdk.Instance<Isco3119Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EquipmentCalibration.Props = keyof EquipmentCalibration.Props,
+    K extends keyof Isco3119Receipt.Props = keyof Isco3119Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EquipmentCalibration extends $ObjectTypeDefinition {
+export interface Isco3119Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EquipmentCalibration';
-  primaryKeyApiName: 'calibrationId';
+  apiName: 'Isco3119Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EquipmentCalibration.ObjectSet;
-    props: EquipmentCalibration.Props;
-    linksType: EquipmentCalibration.Links;
-    strictProps: EquipmentCalibration.StrictProps;
-    requiredProps: 'calibrationId';
-    apiName: 'EquipmentCalibration';
-    description: 'A calibration event or schedule for lab instrumentation used in physical and engineering testing.';
-    displayName: 'Equipment Calibration';
+    objectSet: Isco3119Receipt.ObjectSet;
+    props: Isco3119Receipt.Props;
+    linksType: Isco3119Receipt.Links;
+    strictProps: Isco3119Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3119Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3119.';
+    displayName: 'ISCO-3119 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      resultLogs: $ObjectMetadata.Link<ResultLog, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3119SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'calibrationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CalibrationId'
+       *   display name: 'CanonicalTargetId'
        */
-      calibrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CalibrationStandard'
-       */
-      calibrationStandard: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquipmentId'
-       */
-      equipmentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +205,39 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCalibrationValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isCalibrationValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibratedAt'
+       *   display name: 'ReceiptId'
        */
-      lastCalibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NextDueAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      nextDueAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ToleranceRange'
+       *   display name: 'RootCid'
        */
-      toleranceRange: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface EquipmentCalibration extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EquipmentCalibration';
+    rid: 'ri.Isco3119Receipt';
     status: 'ACTIVE';
-    titleProperty: 'calibrationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EquipmentCalibration = {
+export const Isco3119Receipt = {
   type: 'object',
-  apiName: 'EquipmentCalibration',
+  apiName: 'Isco3119Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'calibrationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EquipmentCalibration',
+    rid: 'ri.Isco3119Receipt',
   },
-} satisfies EquipmentCalibration & { internalDoNotUseMetadata: { rid: string } } as EquipmentCalibration;
+} satisfies Isco3119Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3119Receipt;

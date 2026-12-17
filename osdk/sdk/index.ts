@@ -1,23 +1,16 @@
-export {
-  escalateOutOfSpec,
-  logAnalyticalResult,
-  proposeTestProtocol,
-  scheduleEquipmentCalibration,
-  suspendGovernorGate,
-  verifySampleIntegrity,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EngineeringGovernor,
-  EquipmentCalibration,
-  LabAdvisorActor,
-  ResultLog,
-  SampleRecord,
-  TestProtocol,
+  RepositoryAnchor,
+  Isco3119ConceptNode,
+  Isco3119CrosswalkEdge,
+  Isco3119Receipt,
+  Isco3119SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
