@@ -8,26 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifySampleIntegrity {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chainOfCustody: {
-      displayName: 'ChainOfCustody';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    collectedAt: {
-      displayName: 'CollectedAt';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,32 +53,32 @@ export namespace verifySampleIntegrity {
       nullable: false;
       type: 'string';
     };
-    isOutOfSpec: {
-      displayName: 'IsOutOfSpec';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    protocolId: {
-      displayName: 'ProtocolId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    sampleId: {
-      displayName: 'SampleId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sampleType: {
-      displayName: 'SampleType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceFacility: {
-      displayName: 'SourceFacility';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,23 +95,19 @@ export namespace verifySampleIntegrity {
       nullable: false;
       type: 'string';
     };
-    verificationStatus: {
-      displayName: 'VerificationStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Marks a sample record as verified after chain-of-custody and physical inspection checks pass.
+   * Record a verified crosswalk edge from ISCO-3119.
    */
   export interface Params {
-    readonly chainOfCustody?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly collectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,90 +115,88 @@ export namespace verifySampleIntegrity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOutOfSpec?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly protocolId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sampleType: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceFacility: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a sample record as verified after chain-of-custody and physical inspection checks pass.
+     * Record a verified crosswalk edge from ISCO-3119.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifySampleIntegrity.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifySampleIntegrity.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a sample record as verified after chain-of-custody and physical inspection checks pass.
+ * Record a verified crosswalk edge from ISCO-3119.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [chainOfCustody]
- * @param {ActionParam.PrimitiveType<"timestamp">} [collectedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOutOfSpec]
- * @param {ActionParam.PrimitiveType<"string">} [protocolId]
- * @param {ActionParam.PrimitiveType<"string">} sampleId
- * @param {ActionParam.PrimitiveType<"string">} sampleType
- * @param {ActionParam.PrimitiveType<"string">} sourceFacility
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verificationStatus
  */
-export interface verifySampleIntegrity extends ActionDefinition<verifySampleIntegrity.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifySampleIntegrity';
-    description: 'Marks a sample record as verified after chain-of-custody and physical inspection checks pass.';
-    displayName: 'Verify Sample Integrity';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-3119.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      SampleRecord: {
+      Isco3119CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifySampleIntegrity.ParamsDefinition;
-    rid: 'ri.action.verify-sample-integrity';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-sample-integrity';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: verifySampleIntegrity.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'verifySampleIntegrity';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'verify-sample-integrity';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifySampleIntegrity: verifySampleIntegrity = {
-  apiName: 'verifySampleIntegrity',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'verify-sample-integrity',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

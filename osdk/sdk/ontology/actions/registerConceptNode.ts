@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logAnalyticalResult {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    calibrationId: {
-      displayName: 'CalibrationId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,12 +47,6 @@ export namespace logAnalyticalResult {
       nullable: false;
       type: 'boolean';
     };
-    escalationRequired: {
-      displayName: 'EscalationRequired';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,40 +59,34 @@ export namespace logAnalyticalResult {
       nullable: false;
       type: 'string';
     };
-    isWithinSpec: {
-      displayName: 'IsWithinSpec';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    loggedAt: {
-      displayName: 'LoggedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    measuredValue: {
-      displayName: 'MeasuredValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    resultId: {
-      displayName: 'ResultId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    specificationRange: {
-      displayName: 'SpecificationRange';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +104,34 @@ export namespace logAnalyticalResult {
   };
 
   /**
-   * Records a measured result from a test protocol execution with specification comparison.
+   * Deterministically register a ISCO-3119 concept node from the official codebook.
    */
   export interface Params {
-    readonly calibrationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly escalationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWithinSpec?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly loggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measuredValue: ActionParam.PrimitiveType<'double'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resultId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly specificationRange: ActionParam.PrimitiveType<'string'>;
-
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace logAnalyticalResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a measured result from a test protocol execution with specification comparison.
+     * Deterministically register a ISCO-3119 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logAnalyticalResult.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logAnalyticalResult.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records a measured result from a test protocol execution with specification comparison.
+ * Deterministically register a ISCO-3119 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [calibrationId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [escalationRequired]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWithinSpec]
- * @param {ActionParam.PrimitiveType<"timestamp">} [loggedAt]
- * @param {ActionParam.PrimitiveType<"double">} measuredValue
- * @param {ActionParam.PrimitiveType<"string">} resultId
- * @param {ActionParam.PrimitiveType<"string">} specificationRange
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logAnalyticalResult extends ActionDefinition<logAnalyticalResult.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logAnalyticalResult';
-    description: 'Records a measured result from a test protocol execution with specification comparison.';
-    displayName: 'Log Analytical Result';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-3119 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ResultLog: {
+      Isco3119ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: logAnalyticalResult.ParamsDefinition;
-    rid: 'ri.action.log-analytical-result';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-analytical-result';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: logAnalyticalResult.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'logAnalyticalResult';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'log-analytical-result';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logAnalyticalResult: logAnalyticalResult = {
-  apiName: 'logAnalyticalResult',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'log-analytical-result',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

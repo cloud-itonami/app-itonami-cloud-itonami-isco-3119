@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestProtocol } from './TestProtocol.js';
+import type { Isco3119SchemeEntry } from './Isco3119SchemeEntry.js';
+import type { Isco3119CrosswalkEdge } from './Isco3119CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SampleRecord {
+export namespace Isco3119ConceptNode {
   export type PropertyKeys =
-    | 'chainOfCustody'
-    | 'collectedAt'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOutOfSpec'
-    | 'protocolId'
-    | 'sampleId'
-    | 'sampleType'
-    | 'sourceFacility'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationStatus';
+    | 'validationDigest';
 
   export interface Links {
-    readonly testProtocols: $SingleLinkAccessor<TestProtocol>;
+    readonly crosswalkEdges: Isco3119CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3119SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainOfCustody'
+     *   display name: 'CanonicalLabel'
      */
-    readonly chainOfCustody: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CollectedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,33 +91,33 @@ export namespace SampleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsOutOfSpec'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isOutOfSpec: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protocolId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly sampleId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sampleType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFacility'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sourceFacility: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,44 +130,38 @@ export namespace SampleRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationStatus'
-     */
-    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SampleRecord, SampleRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3119ConceptNode, Isco3119ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SampleRecord.Props = keyof SampleRecord.Props,
-  > = $Osdk.Instance<SampleRecord, OPTIONS, K>;
+    K extends keyof Isco3119ConceptNode.Props = keyof Isco3119ConceptNode.Props,
+  > = $Osdk.Instance<Isco3119ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SampleRecord.Props = keyof SampleRecord.Props,
+    K extends keyof Isco3119ConceptNode.Props = keyof Isco3119ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SampleRecord extends $ObjectTypeDefinition {
+export interface Isco3119ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SampleRecord';
-  primaryKeyApiName: 'sampleId';
+  apiName: 'Isco3119ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SampleRecord.ObjectSet;
-    props: SampleRecord.Props;
-    linksType: SampleRecord.Links;
-    strictProps: SampleRecord.StrictProps;
-    requiredProps: 'sampleId';
-    apiName: 'SampleRecord';
-    description: 'A physical sample tracked through the lab workflow from receipt to analysis and disposal.';
-    displayName: 'Sample Record';
+    objectSet: Isco3119ConceptNode.ObjectSet;
+    props: Isco3119ConceptNode.Props;
+    linksType: Isco3119ConceptNode.Links;
+    strictProps: Isco3119ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco3119ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-3119 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +169,43 @@ export interface SampleRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      testProtocols: $ObjectMetadata.Link<TestProtocol, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco3119CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3119SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sampleId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChainOfCustody'
+       *   display name: 'CanonicalLabel'
        */
-      chainOfCustody: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CollectedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      collectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,33 +233,33 @@ export interface SampleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOutOfSpec'
+       *   display name: 'HierarchyDepth'
        */
-      isOutOfSpec: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolId'
+       *   display name: 'OntologyVerificationState'
        */
-      protocolId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleId'
+       *   display name: 'ParentConceptCode'
        */
-      sampleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleType'
+       *   display name: 'RepositoryAnchorId'
        */
-      sampleType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFacility'
+       *   display name: 'SchemeEntryId'
        */
-      sourceFacility: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,28 +272,22 @@ export interface SampleRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationStatus'
-       */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SampleRecord';
+    rid: 'ri.Isco3119ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'sampleId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SampleRecord = {
+export const Isco3119ConceptNode = {
   type: 'object',
-  apiName: 'SampleRecord',
+  apiName: 'Isco3119ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sampleId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SampleRecord',
+    rid: 'ri.Isco3119ConceptNode',
   },
-} satisfies SampleRecord & { internalDoNotUseMetadata: { rid: string } } as SampleRecord;
+} satisfies Isco3119ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco3119ConceptNode;

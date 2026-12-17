@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3119" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.labengineeringscienceisco3119" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3119" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3119" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Lab Support: Physical & Engineering Science Technicians" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for autonomous lab advisor operations covering test protocols, sample analysis, equipment calibration, and result logging under governor-gated actor control for ISCO-08 3119." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/lab-engineering-science-isco-3119-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3119 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3119: cloud-itonami-isco-3119" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3119ToRepositoryAnchor",
+    "fromObject": "Isco3119SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3119ToCanonicalParent",
+    "fromObject": "Isco3119SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3119-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TestProtocol": "protocolId",
-  "SampleRecord": "sampleId",
-  "EquipmentCalibration": "calibrationId",
-  "ResultLog": "resultId",
-  "LabAdvisorActor": "actorId",
-  "EngineeringGovernor": "governorId"
+  "Isco3119SchemeEntry": "schemeEntryId",
+  "Isco3119ConceptNode": "conceptNodeId",
+  "Isco3119CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3119Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-test-protocol": {
-    "objectType": "TestProtocol",
-    "primaryKey": "protocolId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3119SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "verify-sample-integrity": {
-    "objectType": "SampleRecord",
-    "primaryKey": "sampleId"
+  "register-concept-node": {
+    "objectType": "Isco3119ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-analytical-result": {
-    "objectType": "ResultLog",
-    "primaryKey": "resultId"
-  },
-  "escalate-out-of-spec": {
-    "objectType": "ResultLog",
-    "primaryKey": "resultId"
-  },
-  "schedule-equipment-calibration": {
-    "objectType": "EquipmentCalibration",
-    "primaryKey": "calibrationId"
-  },
-  "suspend-governor-gate": {
-    "objectType": "EngineeringGovernor",
-    "primaryKey": "governorId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3119CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
